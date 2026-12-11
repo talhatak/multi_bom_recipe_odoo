@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.fields import Domain
+from odoo.exceptions import AccessError
 
 
 class MrpBom(models.Model):
@@ -46,7 +47,12 @@ class MrpBom(models.Model):
             ('company_id', '=', company_id or self.env.context.get('company_id') or self.env.company.id),
         ])
         by_template = {}
-        for bom in self.search(domain, order='sequence, id'):
+        try:
+            boms = self.search(domain, order='sequence, id')
+        except AccessError:
+            # Match Odoo 20's standard lookup when the caller cannot read BoMs.
+            return result
+        for bom in boms:
             by_template.setdefault(bom.product_tmpl_id.id, bom)
         for product in products:
             if product.product_tmpl_id.id in by_template:

@@ -18,12 +18,12 @@
 #############################################################################
 {
     'name': 'Multi BOM Recipe',
-    'version': '19.0.2.1.1',
+    'version': '20.0.2.1.1',
     'category': 'Manufacturing',
     'summary': """Master recipes, channel-specific bills of materials, shared
     ingredients, restaurant POS recipes, and Sales Order recipe selection
-    for Odoo 19""",
-    'description': """Multi BOM Recipe for Odoo 19
+    for Odoo 20""",
+    'description': """Multi BOM Recipe for Odoo 20
     Manage shared ingredients and channel-specific components from one master
     recipe. Automatically generate and maintain a kit bill of materials for
     each selected restaurant floor used as a sales channel.
@@ -45,19 +45,21 @@
         'sale_mrp',
         'stock_account',
         'point_of_sale',
+        'pos_stock',
+        'pos_mrp',
         'pos_restaurant',
         'uom',
         'mail',
     ],
     'data': [
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'security/recipe_security.xml',
         'views/master_recipe_views.xml',
         'views/mrp_bom.xml',
         'views/sale_order_views.xml',
     ],
     'license': 'LGPL-3',
-    'images': ['static/description/banner-19.png'],
+    'images': ['static/description/banner-20.png'],
     'installable': True,
     'auto_install': False,
     'application': True,

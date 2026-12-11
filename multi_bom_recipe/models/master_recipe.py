@@ -32,7 +32,7 @@ class MasterRecipe(models.Model):
     sales_channel_ids = fields.One2many(
         'master.recipe.channel.line',
         'master_recipe_id',
-        string='Sales Channels',
+        string='Channel Components',
     )
     main_component_lines = fields.One2many(
         'main.component',
@@ -96,7 +96,7 @@ class MasterRecipe(models.Model):
             line_commands.append((0, 0, {
                 'product_id': product.id,
                 'product_qty': qty,
-                'product_uom_id': product.uom_id.id,
+                'uom_id': product.uom_id.id,
             }))
         return line_commands
 
@@ -106,7 +106,7 @@ class MasterRecipe(models.Model):
             'product_tmpl_id': self.product_id.id,
             'product_id': False,
             'product_qty': 1.0,
-            'product_uom_id': self.product_id.uom_id.id,
+            'uom_id': self.product_id.uom_id.id,
             'type': 'phantom',
             'company_id': self.company_id.id,
             'master_recipe_id': self.id,
